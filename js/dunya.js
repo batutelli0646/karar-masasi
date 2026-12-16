@@ -44,7 +44,7 @@ function tal(id,ok){const i=S.ta.findIndex(x=>x.id===id);if(i<0)return;const x=S
   if(ok){if(x.t==='kredi')fx.rez=-x.x;applyFx(fx);S.ub[x.c]=(S.ub[x.c]||0)+t[3];S.ul[x.c]=Math.min(100,S.ul[x.c]+t[3]);logA('Gelen talep',CT.find(c=>c[0]===x.c)[1],t[0]+' kabul edildi.');}
   else{S.ul[x.c]=Math.max(0,S.ul[x.c]+t[4]);logA('Gelen talep',CT.find(c=>c[0]===x.c)[1],t[0]+' reddedildi.');}hap(20,520);save();render();}
 function teklif(oid,did,si){const o=ORG.find(x=>x[0]===oid),g=S.og[oid],t=TS[si];if(!o||oid==='sco'||!t||!o[7].some(d=>d[0]===did)||g.dec||g.act.some(a=>a.id===did))return;g.dec={id:did,left:t[1],b:t[2]};logA(o[1],o[7].find(d=>d[0]===did)[1],'Önerge ('+t[0]+') sunuldu; oylama '+t[1]+' ay sonra.');hap(20,520);save();render();}
-function milSet(k,v){const m=S.mil;if(k==='tm'){m.tm=v;}else{if(v===m.cmd)return;S.cur.spent+=2;m.cmd=v;logA('Genelkurmay',CMD[v][0],'Yeni Genelkurmay Başkanı atandı.');}hap(20,520);save();render();}
+function milSet(k,v){const m=S.mil;if(k==='tm'){m.tm=v;}else{if(v===m.cmd)return;m.cmd=v;logA('Genelkurmay',CMD[v][0],'Yeni Genelkurmay Başkanı atandı.');}hap(20,520);save();render();}
 function dunyaClick(t){const d=t.dataset;
   if(d.uh){const p=d.uh.split(':');uact('h',p[0],+p[1]);return true;}if(d.us){uact('s',d.us);return true;}if(d.ud){uact('d',d.ud);return true;}
   if(d.tay){tal(+d.tay,true);return true;}if(d.tan){tal(+d.tan,false);return true;}

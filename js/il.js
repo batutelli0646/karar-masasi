@@ -13,4 +13,4 @@ function ilBtns(i,a){const r=(S.ril&&S.ril[i])||{};return ILT.map(d=>{const n=r[
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-ilt]');if(!t)return;ev.stopPropagation();ev.preventDefault();
  const [i,id]=t.dataset.ilt.split(':'),d=ILT.find(x=>x[0]===id);if(!d||t.disabled)return;
  S.ril=S.ril||{};const r=S.ril[i]=S.ril[i]||{},old=r[id]?r[id][0]*Math.max(0,1-(S.month-r[id][1])/24):0;r[id]=[Math.min(3,old+1),S.month];
- S.cur.spent+=1;applyFx(d[3]);logA('İl yatırımı',MAP.n[i],d[4]+'.');hap(20,520);save();render();},true);
+ applyFx(d[3]);logA('İl yatırımı',MAP.n[i],d[4]+'.');hap(20,520);save();render();},true);

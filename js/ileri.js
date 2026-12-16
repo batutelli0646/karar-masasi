@@ -32,7 +32,7 @@ function ileriClick(t){const d=t.dataset,b=S.bu;if(!d.lb&&!d.bz&&!d.bi&&!d.lbs)r
   if(false){}
   else if(d.bz==='ly'&&b.ly<3&&use(b,'ly',2,6)){b.ly++;S.gr.kamu=clamp(S.gr.kamu-4,0,100);logA('Bürokrasi','Liyakat düzenlemesi','Atamalar sınav ve kurallara bağlandı.');}
   else if(d.bz==='kd'&&b.ly>-2&&use(b,'kd',1,3)){b.ly--;b.yz=clamp(b.yz+3,0,100);S.gr.kamu=clamp(S.gr.kamu+3,0,100);applyFx({par:.4});logA('Bürokrasi','Kadrolaşma','Yakın isimler üst kademelere atandı.');}
-  else if(d.bi){const k=d.bi,m=S.M[k];if(!m||S.own[k]||avail()<1||(m.rv!==undefined&&S.month-m.rv<6))return true;S.cur.spent+=1;m.rv=S.month;const sm=su('bi'+k);suU('bi'+k);
+  else if(d.bi){const k=d.bi,m=S.M[k];if(!m||S.own[k]||(m.rv!==undefined&&S.month-m.rv<6))return true;m.rv=S.month;const sm=su('bi'+k);suU('bi'+k);
     if(m.yz>60){b.yz=clamp(b.yz-5,0,100);applyFx({des:-.5,par:-.1});logA('Soruşturma',m.name,'Usulsüzlük bulundu, bakan görevden alındı.');S.M[k]={...cd(),gv:50,yz:30,rv:S.month};}
     else{m.yz=clamp(m.yz-6*sm,0,100);applyFx({par:-.15});logA('Soruşturma',m.name,'Bir usulsüzlük bulunmadı, denetim caydırıcı oldu.');}}
   else return true;

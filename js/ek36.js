@@ -14,14 +14,17 @@ function neden36(){const p=S.prev;if(!p||p.des==null)return '';const L=(t,rows,d
 {const _m=V.masa;V.masa=()=>hedefP36()+neden36()+_m();}
 /* küresel güç sıralaması */
 const RK36=[['Ekonomik','GSYH (mlr $)',u=>u[3]],['Askerî','Askerî harcama (mlr $)',u=>u[3]!=null&&u[12]!=null?u[3]*u[12]/100:null],['Refah','Kişi başı gelir ($)',u=>u[4]]];
-function rank36(){const t=S.rk36||0,R=RK36[t],me=UV.TUR,f=R[2],live=t===0?S.gdp:t===1?f(me)*((S.bud&&MB&&MB.sav)?S.bud.sav/MB.sav:1)*(typeof gucu==='function'&&typeof G0!=='undefined'?gucu()/G0:1)*(1+(typeof ivMp==='function'?ivMp():0)/400):S.gdp*1000/me[2];
+function rank36(){const t=S.rk36||0,R=RK36[t],me=UV.TUR,f=R[2],live=t===0?S.gdp:t===1?f(me)*((S.bud&&MB&&MB.sav)?S.bud.sav/MB.sav:1)*(typeof gucu==='function'&&typeof G0!=='undefined'?gucu()/G0:1)*(1+(typeof invPow==='function'?invPow():0)/30):S.gdp*1000/me[2];
   const rows=Object.keys(UV).filter(k=>k!=='TUR').map(k=>[UV[k][0],f(UV[k])]).filter(x=>x[1]!=null&&x[1]>0);rows.push(['SEN · Türkiye',live]);rows.sort((a,b)=>b[1]-a[1]);
   const i=rows.findIndex(x=>x[0].startsWith('SEN')),top=rows.slice(0,12);if(i>=12)top.push(rows[i]);const mx=rows[0][1];
   return `<div class="panel"><b>Küresel güç sıralaması</b> <span class="muted dl">${rows.length} ülke · sen ${i+1}. sıradasın</span><div class="chips" style="margin:6px 0">${RK36.map((r,n)=>`<button class="btn sm ${n===t?'':'sec'}" data-rk="${n}">${r[0]}</button>`).join('')}</div><div class="dl muted">${R[1]}</div>${top.map(x=>`<div class="dl" style="margin-top:4px;${x[0].startsWith('SEN')?'font-weight:700':''}">${rows.indexOf(x)+1}. ${x[0]} · ${nf(x[1],x[1]<100?1:0)}</div>${gbar(x[1]/mx*100,x[0].startsWith('SEN')?'ok':'')}`).join('')}</div>`;}
 {const _i=V.istat;V.istat=()=>rank36()+_i();}
 /* yasa arşivi */
+/* reddedilen teklifler: Meclis oylaması reddedilince arşive düşer */
+{const _p=propose;propose=function(id){const b=S.vote;_p.apply(this,arguments);if(S.vote&&S.vote!==b&&!S.vote.ok){S.lawRet=S.lawRet||[];const l=LAWS.find(x=>x[0]===id)||(S.cl||[]).find(x=>x[0]===id)||[id,id];S.lawRet.push({n:l[1],m:S.month,y:S.vote.yes,need:S.vote.need});if(S.lawRet.length>30)S.lawRet.shift();}};}
+const rjc36=()=>{const R=S.lawRet||[];return R.length?`<div class="dl" style="margin-top:10px"><b>Reddedilen teklifler</b> <span class="muted">· ${R.length}</span></div>${R.slice().reverse().map(r=>`<div class="dl muted" style="margin-top:4px">${r.n} · ${dateLabel(r.m)} · ${r.y} kabul / gereken ${r.need}</div>`).join('')}`:'';};
 function arsiv36(){const L=LAWS.filter(l=>S.laws[l[0]]&&S.laws[l[0]]>.01).sort((a,b)=>S.laws[b[0]]-S.laws[a[0]]);
-  return `<div class="panel"><b>Yasa arşivi</b> <span class="muted dl">${L.length} yasa kabul edildi</span>${L.length?L.map(l=>`<div class="dl" style="margin-top:6px"><b>${l[1]}</b> <span class="muted">· ${dateLabel(S.laws[l[0]])}</span></div><div class="dl muted">${l[5]}</div>`).join(''):'<div class="note">Henüz Meclis\'ten geçen bir yasa yok.</div>'}</div>`;}
+  return `<div class="panel"><b>Yasa arşivi</b> <span class="muted dl">${L.length} yasa kabul edildi</span>${L.length?L.map(l=>`<div class="dl" style="margin-top:6px"><b>${l[1]}</b> <span class="muted">· ${dateLabel(S.laws[l[0]])}</span></div><div class="dl muted">${l[5]}</div>`).join(''):'<div class="note">Henüz Meclis\'ten geçen bir yasa yok.</div>'}</div>${rjc36()}`;}
 {const _d=V.donem;V.donem=()=>_d()+arsiv36();}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-zf],[data-rk]');if(!t||t.disabled)return;ev.stopImmediatePropagation();ev.preventDefault();const d=t.dataset;
   if(d.rk!==undefined){S.rk36=+d.rk;return render();}
@@ -30,4 +33,4 @@ function ek36Up(){const h=[],G=goals36();if(!S.zf&&!S.zfD&&G.every(x=>x.ok)){S.z
   const g=(S.nel??EO)-S.month,l=nextLoc36()-S.month;
   if(g>0&&[12,6,3,1].includes(g))h.push(`Genel seçime ${g} ay kaldı: destek %${nf(S.des,0)}, tahmini oy %${nf(vote(false),1)}.`);
   if(l>0&&[6,3,1].includes(l))h.push(`Yerel seçime ${l} ay kaldı: destek %${nf(S.des,0)}, büyükşehir belediyesi ${S.mun}/30.`);return h;}
-{const _d=dunyaUp;dunyaUp=function(){const h=_d.apply(this,arguments);try{h.push(...ek36Up());}catch(e){}return h;};}
+DUH.push(ek36Up);

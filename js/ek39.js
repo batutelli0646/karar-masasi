@@ -37,5 +37,4 @@ EV.forEach(e=>{if(!e.cond&&EC[e.id])e.cond=EC[e.id];});
 /* ülkelerden gelen yeni teklif türleri */
 Object.assign(TT,{tic:['Ticaret anlaşması','serbest ticaret ve gümrük kolaylığı öneriyor.',{buy:.05,cari:-.05},4,-2],tat:['Ortak tatbikat','ortak tatbikat ve savunma eğitimi öneriyor.',{ord:.2,bat:-.02},5,-2],enj:['Enerji ve transit anlaşması','enerji nakil hattı ve transit anlaşması öneriyor.',{cari:-.06,dog:.05},6,-3],yar:['İnsani yardım ortaklığı','ortak insani yardım ve yeniden imar girişimi öneriyor.',{bat:.1,acik:.04,bol:.1},5,-2]});
 function teklifUp(){const h=[];if(S.ta.length<4&&Math.random()<.3){const c=CT[Math.floor(Math.random()*CT.length)];if(S.ul[c[0]]>=50&&!S.ta.some(x=>x.c===c[0])){const ty=['tic','tat','enj','yar'][Math.floor(Math.random()*4)];S.ta.push({id:++S.tn,c:c[0],t:ty,left:3,x:0});h.push(`${c[1]}, yeni bir teklif iletti.`);}}return h;}
-{const _d=dunyaUp;dunyaUp=function(){calEnsure();const h=_d.apply(this,arguments);try{h.push(...wdUp(),...teklifUp());}catch(e){}return h;};}
-{const _u=V.ulke;V.ulke=()=>worldP()+_u();}
+DUH.push(()=>[...wdUp(),...teklifUp()]);

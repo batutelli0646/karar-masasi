@@ -16,7 +16,7 @@ partiP=()=>prlP();
 buroX=()=>'';
 {const _o=offer;offer=function(){const n=S.neg;if(n&&prl(n.p)<30){n.msg=PART[n.p].n+' ile ilişkilerin yetersiz (en az 30 gerekli). Önce görüşme yap.';return render();}return _o.apply(this,arguments);};}
 if(document.addEventListener)document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-rlg]');if(!t)return;ev.stopPropagation();ev.preventDefault();
-  const k=t.dataset.rlg;if(avail()<1||(S.rlm&&S.rlm[k]===S.month))return;S.cur.spent+=1;S.rlm=S.rlm||{};S.rlm[k]=S.month;prlAdd(k,7);logA('Parti ilişkileri',PART[k].n+' ile görüşme','İlişki '+nf(prl(k),0)+'/100.');hap(20,520);save();render();},true);
+  const k=t.dataset.rlg;if((S.rlm&&S.rlm[k]===S.month))return;S.rlm=S.rlm||{};S.rlm[k]=S.month;prlAdd(k,7);logA('Parti ilişkileri',PART[k].n+' ile görüşme','İlişki '+nf(prl(k),0)+'/100.');hap(20,520);save();render();},true);
 /* ---------- Ayrıntılı paylaşım kartı ---------- */
 function kdraw(){const d=kdata(),c=document.createElement('canvas');c.width=1080;c.height=1700;const x=c.getContext('2d'),F='system-ui,Segoe UI,Arial,sans-serif',gr=x.createLinearGradient(0,0,0,430);
   gr.addColorStop(0,'#16345A');gr.addColorStop(1,'#0D1419');x.fillStyle='#0D1419';x.fillRect(0,0,1080,1700);x.fillStyle=gr;x.fillRect(0,0,1080,430);

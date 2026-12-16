@@ -491,3 +491,6 @@ html[data-ol] .sheet-in article.card:not(.done)>.choices{grid-column:2;grid-row:
 html[data-ol] .sheet-in article.card:not(.done)>.bal{margin:4px 0 0}
 html[data-ol] .sheet-in .bal .bl{margin-top:5px;gap:7px}html[data-ol] .sheet-in .bal .bl .av{width:30px;height:30px;font-size:11px;border-width:2px}html[data-ol] .sheet-in .bal .bl .bt{font-size:11.5px;padding:5px 8px;line-height:1.3}
 html[data-ol] .sheet-in article.card h3{font-size:22px!important;line-height:1.1;margin:2px 0 6px}html[data-ol] .sheet-in article.card p{margin:0 0 6px}
+/* ek43: sheet Kapat düğmesi altta sabit kalır */
+.sheet-in>button[data-evx]{position:sticky;bottom:-1px;z-index:3;box-shadow:0 -10px 12px -6px var(--f2,#1a1816)}
+.sheet-in{overflow-y:auto}

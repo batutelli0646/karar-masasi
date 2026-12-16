@@ -9,4 +9,4 @@ function mbiCard(){return `<div class="panel"><b>Merkez Bankası bağımsızlı�
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-mbi],[data-lv="faiz"]');if(!t||t.disabled)return;if(t.dataset.mbi){ev.stopImmediatePropagation();ev.preventDefault();return mbiTog();}if(S.mbi&&S.mbx!==S.month){S.mbx=S.month;S.gv=clamp(S.gv-3,0,100);}},true);
 /* itibar (batı, doğu, bölge) olaylardan sistematik aşınmasın: hafif ek ortalamaya dönüş */
 function ek35Up(){['bat','dog','bol'].forEach(k=>{S[k]+=(({bat:5,dog:5,bol:6})[k]-S[k])*.04;});return [];}
-{const _d=dunyaUp;dunyaUp=function(){const h=_d.apply(this,arguments);try{h.push(...ek35Up());}catch(e){}return h;};}
+DUH.push(ek35Up);

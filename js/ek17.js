@@ -4,7 +4,7 @@ const DXA=[['tem','🤝','Heyet ve temaslar'],['yat','🏭','Yatırım ve ticare
 Object.defineProperty(LOAN,'ikili',{value:['İkili devlet kredisi',9,5,{},'',0],enumerable:false});
 const pk=id=>{S.pk=S.pk||{};return S.pk[id]||(S.pk[id]={});};
 const pkN=id=>Object.keys((S.pk||{})[id]||{}).filter(k=>PKT.some(p=>p[0]===k)).length;
-function pkSign(id,k){const p=PKT.find(x=>x[0]===k),c=CT.find(x=>x[0]===id);if(!p||!c||pk(id)[k])return;if(!pkOk(id,k)||S.ul[id]<p[3]||avail()<1)return;S.cur.spent+=1;pk(id)[k]=S.month+1;if(k==='tic')S.dl[id]=1;S.ul[id]=clamp(S.ul[id]+3,0,100);logA('Dış ilişkiler',c[1],p[1]+' imzalandı.');hap(20,520);}
+function pkSign(id,k){const p=PKT.find(x=>x[0]===k),c=CT.find(x=>x[0]===id);if(!p||!c||pk(id)[k])return;if(!pkOk(id,k)||S.ul[id]<p[3])return;pk(id)[k]=S.month+1;if(k==='tic')S.dl[id]=1;S.ul[id]=clamp(S.ul[id]+3,0,100);logA('Dış ilişkiler',c[1],p[1]+' imzalandı.');hap(20,520);}
 function pkBreak(id,k){const p=PKT.find(x=>x[0]===k);if(!pk(id)[k])return;delete pk(id)[k];S.ul[id]=clamp(S.ul[id]-6,0,100);logA('Dış ilişkiler',dxN(id),p[1]+' feshedildi.');}
 function dxMonth(){try{S.pr=S.pr||[];Object.keys(S.pk||{}).forEach(id=>{Object.keys(S.pk[id]).forEach(k=>{const p=PKT.find(x=>x[0]===k);const kk=clamp((CG[id]??45)/60,.35,1.4);S.ul[id]=clamp(S.ul[id]+p[5],0,100);applyFx(Object.fromEntries(Object.entries(p[6]).map(([a,b])=>[a,b*kk])));if(S.ul[id]<p[4]){delete S.pk[id][k];logA('Dış ilişkiler',dxN(id),p[1]+' ilişkiler bozulduğu için sona erdi.');}});});
   S.pr.forEach(x=>x.left--);S.pr=S.pr.filter(x=>x.left>0);

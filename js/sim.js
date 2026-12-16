@@ -126,8 +126,8 @@ function offer(){
   S.kol=S.coal.length>1?(S.kol+cmp(S.me,p))/2:cmp(S.me,p);S.par=clamp(S.par-.35*n.off.length,0,10);
   logA('İttifak',PART[p].n+' hükümete katıldı',`${n.off.length} bakanlık verildi: ${n.off.map(minName).join(', ')}.`);S.neg=null;save();render();
 }
-function doAlly(){if(S.ally||avail()<3)return;S.ally=true;S.cur.spent+=3;S.kol=clamp(S.kol+1,0,10);logA('Seçim ittifakı','İttifak kuruldu','Ortak listeler ve baraj avantajı sağlandı.');save();render();}
-function makeProm(id){const v=VAAT.find(x=>x[0]===id);if(S.prom.includes(id)||S.prom.length>=4||v[2]()||avail()<1)return;S.prom.push(id);S.cur.spent+=1;S.des=clamp(S.des+.8,0,100);logA('Vaat verdin',v[1],'Seçimde tutmazsan oy kaybedersin.');save();render();}
+function doAlly(){if(S.ally)return;S.ally=true;S.kol=clamp(S.kol+1,0,10);logA('Seçim ittifakı','İttifak kuruldu','Ortak listeler ve baraj avantajı sağlandı.');save();render();}
+function makeProm(id){const v=VAAT.find(x=>x[0]===id);if(S.prom.includes(id)||S.prom.length>=4||v[2]())return;S.prom.push(id);S.des=clamp(S.des+.8,0,100);logA('Vaat verdin',v[1],'Seçimde tutmazsan oy kaybedersin.');save();render();}
 const promRes=()=>S.prom.map(id=>{const v=VAAT.find(x=>x[0]===id);return [v[1],v[2]()];});
 function runElection(){
   S.cbH=cbLim();const hf=S.cbH?rnd(-5,2):0;S.nel=S.month+TERM;S.erkM=0;

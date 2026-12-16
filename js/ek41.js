@@ -15,5 +15,4 @@ const UVG=['bat','dog','bol','bol','bat','dog','bol'];
 function ozet41(){const rows=[];CT.forEach(c=>rows.push([c[1],S.ul[c[0]]]));if(S.ux)for(const k in S.ux)if(UV[k]&&Math.abs(S.ux[k]-(UV[k][16]??50))>=3)rows.push([UV[k][0],S.ux[k]]);rows.sort((a,b)=>b[1]-a[1]);
   const it=r=>`<div class="dl">${RN[r]} itibarı ${nf(S[r],1)}/10</div>${gbar(S[r]*10,S[r]>=5?'ok':'')}`;
   return `<div class="panel"><b>Dış ilişkiler özeti</b>${['bat','dog','bol'].map(it).join('')}<div class="dl" style="margin-top:6px"><b>En yakın ilişkiler</b> ${rows.slice(0,3).map(r=>r[0]+' ('+nf(r[1],0)+')').join(' · ')}</div><div class="dl"><b>En gergin ilişkiler</b> ${rows.slice(-3).reverse().map(r=>r[0]+' ('+nf(r[1],0)+')').join(' · ')}</div><div class="note" style="margin:4px 0 0">Bölge itibarı; 44 ana ülkenin ve eylem yaptığın diğer ülkelerin ilişkilerinden beslenir. Tek bir ülkeyle ilişki küçük, bir bölgeyle toplu ilişki büyük fark yaratır.</div></div>`;}
-{const _d=dunyaUp;dunyaUp=function(){ad41Clr();const h=_d.apply(this,arguments);try{h.push(...ek41Up());}catch(e){}return h;};}
-{const _u=V.ulke;V.ulke=()=>ozet41()+_u();}
+DUH.push(ek41Up);
